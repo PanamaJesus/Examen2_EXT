@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Predicción de Readmisión</title>
+</head>
+<body>
+    <h1>Predicción de Readmisión de Pacientes</h1>
+
+    <form method="post">
+        {% for var in variables %}
+            <label>{{ var }}:</label>
+            <input type="number" step="any" name="{{ var }}" required><br>
+        {% endfor %}
+        <button type="submit">Predecir</button>
+    </form>
+
+    {% if resultado %}
+        <h2>Resultado:</h2>
+        <p>{{ resultado.mensaje }}</p>
+        <h3>Probabilidades:</h3>
+        <ul>
+            {% for clase, prob in resultado.probabilidades.items() %}
+                <li>{{ clase }}: {{ "%.3f"|format(prob) }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
